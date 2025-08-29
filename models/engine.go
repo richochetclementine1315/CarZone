@@ -18,6 +18,19 @@ type EngineRequest struct {
 	CarRange       int64 `car_range`
 }
 
+func validateEngineRequest(EngineReq EngineRequest) error {
+	if err := validateDisplacement(EngineReq.Displacement); err != nil {
+		return err
+	}
+	if err := validateNumOfCylinders(EngineReq.NumOfCylinders); err != nil {
+		return err
+	}
+	if err := validateCarRange(EngineReq.CarRange); err != nil {
+		return err
+	}
+	return nil
+}
+
 func validateDisplacement(displacement int64) error {
 	if displacement <= 0 {
 		return errors.New("Displacement cannot be less than or equal to zero")
